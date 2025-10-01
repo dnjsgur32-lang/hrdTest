@@ -68,8 +68,9 @@ public class ShopDAO {
                 insertMember(ps, "김준홍", "010-1234-5678", "서울시 강남구", "2020-01-01", "A", "01");
                 insertMember(ps, "이수진", "010-2222-3333", "부산시 해운대구", "2021-03-15", "B", "02");
                 insertMember(ps, "박민호", "010-7777-8888", "대구시 달서구", "2019-05-20", "C", "03");
+                insertMember(ps, "새회원", "010-9999-8888", "서울시 중구", "2022-01-01", "B", "01");
             }
-            List<Integer> custNos = fetchCustNosByName(conn, "김준홍", "이수진", "박민호");
+            List<Integer> custNos = fetchCustNosByName(conn, "김준홍", "이수진", "박민호", "새회원");
 
             try (PreparedStatement ps = conn.prepareStatement(insertSale)) {
                 ps.setInt(1, custNos.get(0));
@@ -91,6 +92,13 @@ public class ShopDAO {
                 ps.setInt(3, 7);
                 ps.setInt(4, 10500);
                 ps.setString(5, "P03");
+                ps.executeUpdate();
+
+                ps.setInt(1, custNos.get(3));
+                ps.setInt(2, 2050);
+                ps.setInt(3, 10);
+                ps.setInt(4, 20500);
+                ps.setString(5, "P04");
                 ps.executeUpdate();
             }
             conn.commit();
